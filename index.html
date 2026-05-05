@@ -8,96 +8,59 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* पांढरी जागा आणि मार्जिन घालवण्यासाठी फिक्स */
         html, body { 
-            margin: 0; 
-            padding: 0; 
-            width: 100%;
-            overflow-x: hidden; 
-            background-color: #f4f4f4; 
-            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0; padding: 0; width: 100%; overflow-x: hidden; 
+            background-color: #f4f4f4; font-family: 'Segoe UI', Roboto, sans-serif;
         }
 
-        /* Header & Logo */
         .brand-name { font-weight: 800; letter-spacing: 1px; color: #000; text-transform: uppercase; }
         
-        /* Navbar Scroll Fix */
         .nav-scroll {
-            width: 100%;
-            overflow-x: auto;
-            white-space: nowrap;
-            background: #fff;
-            border-bottom: 2px solid #e0e0e0;
-            -webkit-overflow-scrolling: touch;
-            display: flex;
+            width: 100%; overflow-x: auto; white-space: nowrap; background: #fff;
+            border-bottom: 2px solid #e0e0e0; -webkit-overflow-scrolling: touch; display: flex;
         }
-        .nav-scroll a {
-            padding: 12px 18px;
-            color: #333;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 15px;
-        }
+        .nav-scroll a { padding: 12px 18px; color: #333; text-decoration: none; font-weight: 600; font-size: 15px; transition: all 0.2s; }
+        .nav-scroll a:active { background-color: #eee; transform: scale(0.95); }
         .nav-scroll::-webkit-scrollbar { display: none; }
 
-        /* Ads */
         .ad-banner {
-            background: linear-gradient(90deg, #ff9800, #ffc107);
-            color: #000;
-            text-align: center;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: linear-gradient(90deg, #ff9800, #ffc107); color: #000; text-align: center;
+            padding: 15px; margin: 15px 0; border-radius: 5px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.1s;
         }
+        .ad-banner:active { transform: scale(0.98); opacity: 0.9; }
 
-        /* News Card */
         .news-container { background: #fff; padding: 15px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .news-photo-wrapper { position: relative; border-radius: 8px; overflow: hidden; }
+        .news-photo-wrapper { border-radius: 8px; overflow: hidden; }
         .news-img { width: 100%; height: auto; display: block; }
-        .share-btn-overlay {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background: rgba(255,255,255,0.9);
-            padding: 5px 10px;
-            border-radius: 20px;
-            display: flex;
-            gap: 10px;
-        }
 
         /* Sidebar Fixes */
         .offcanvas { width: 80% !important; }
         .menu-logo { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #eee; }
+        
+        .menu-link { color: #333; text-decoration: none; padding: 12px 20px; display: block; transition: all 0.2s; }
+        .menu-link:active { background-color: #f0f0f0; transform: scale(0.98); }
+        
+        .sub-menu-link { color: #555; text-decoration: none; padding: 8px 15px; display: block; transition: all 0.2s; border-radius: 5px; }
+        .sub-menu-link:active { background-color: #e9ecef; transform: scale(0.96); color: #000; }
 
-        /* Footer Full Width Fix */
-        footer {
-            width: 100%;
-            margin-top: 50px;
-            padding-left: 0;
-            padding-right: 0;
-        }
-        .footer-container {
-            max-width: 100%;
-            margin: 0;
-        }
+        /* Footer Fixes */
+        footer { width: 100%; margin-top: 50px; }
+        .custom-subscribe .form-control { height: 45px; font-size: 14px; border-radius: 5px 0 0 5px; }
+        .custom-subscribe .btn { height: 45px; font-size: 14px; border-radius: 0 5px 5px 0; transition: transform 0.1s; }
+        .custom-subscribe .btn:active { transform: scale(0.95); }
 
-        /* Subscribe & Social Fix */
-        .custom-subscribe .form-control { height: 45px; font-size: 14px; }
-        .custom-subscribe .btn { height: 45px; font-size: 14px; }
         .social-btn {
             width: 35px; height: 35px;
             display: flex; align-items: center; justify-content: center;
-            border-radius: 50%; color: white; text-decoration: none; transition: 0.3s;
+            border-radius: 50%; color: white; text-decoration: none; transition: all 0.2s ease;
         }
-        .social-btn:hover { transform: scale(1.1); color: white; }
-        .hover-link:hover { color: #ffc107 !important; padding-left: 4px; transition: 0.3s; }
-
-        @media (max-width: 768px) {
-            .social-btn { width: 32px; height: 32px; font-size: 14px; }
-        }
+        .social-btn:active { transform: scale(0.85); opacity: 0.8; }
+        
+        .hover-link { transition: all 0.2s; text-decoration: none; }
+        .hover-link:hover { color: #ffc107 !important; padding-left: 4px; }
+        
+        .btn-success:active, .btn-dark:active { transform: scale(0.92); opacity: 0.9; }
     </style>
 </head>
 <body>
@@ -123,79 +86,67 @@
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body p-0">
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item"><a href="#" class="text-decoration-none text-dark"><i class="fa-solid fa-user-pen me-2"></i> Apply For Reporter</a></li>
-                <li class="list-group-item"><a href="#" class="text-decoration-none text-dark"><i class="fa-solid fa-circle-info me-2"></i> About Us</a></li>
-                <li class="list-group-item">
-                    <p class="fw-bold mb-2 text-muted small text-uppercase">Important Links</p>
-                    <ul class="list-unstyled ps-3 small">
-                        <li class="mb-2"><a href="#" class="text-decoration-none text-dark"><i class="fa-solid fa-users me-2"></i> Our Team</a></li>
-                        <li><a href="#" class="text-decoration-none text-dark"><i class="fa-solid fa-lock me-2"></i> Admin Login</a></li>
-                    </ul>
-                </li>
-                <li class="list-group-item">
-                    <p class="fw-bold mb-2 text-muted small text-uppercase">Follow Us On</p>
-                    <div class="d-flex flex-column ps-3 small">
-                        <a href="#" class="text-danger mb-2 text-decoration-none"><i class="fa-brands fa-youtube me-2"></i> YouTube</a>
-                        <a href="#" class="text-primary mb-2 text-decoration-none"><i class="fa-brands fa-facebook me-2"></i> Facebook</a>
-                        <a href="#" class="text-info mb-2 text-decoration-none"><i class="fa-brands fa-instagram me-2"></i> Instagram</a>
-                        <a href="#" class="text-success text-decoration-none"><i class="fa-brands fa-whatsapp me-2"></i> WhatsApp</a>
-                    </div>
-                </li>
-                <li class="list-group-item bg-light">
-                    <p class="fw-bold mb-2 text-muted small text-uppercase">Contact Us</p>
-                    <div class="ps-3 small text-dark">
-                        <p class="mb-2"><i class="fa-solid fa-envelope text-warning me-2"></i> thepatilnews@gmail.com</p>
-                        <p class="mb-2"><i class="fa-solid fa-phone text-warning me-2"></i> +91 8390794833, 9604938312</p>
-                        <p class="mb-0"><i class="fa-solid fa-location-dot text-warning me-2"></i> Hasan Electricals Opposite, Gandhi Chowk, Chandrapur</p>
-                    </div>
-                </li>
-            </ul>
+            <div class="border-bottom">
+                <a href="#" class="menu-link text-start"><i class="fa-solid fa-user-pen me-2"></i> Apply For Reporter</a>
+                <a href="#" class="menu-link text-start"><i class="fa-solid fa-circle-info me-2"></i> About Us</a>
+            </div>
+            <div class="p-3 border-bottom text-start">
+                <p class="fw-bold mb-2 text-muted small text-uppercase ps-2">Important Links</p>
+                <div class="ps-2">
+                    <a href="#" class="sub-menu-link mb-1"><i class="fa-solid fa-users me-2 text-warning"></i> Our Team</a>
+                    <a href="#" class="sub-menu-link"><i class="fa-solid fa-lock me-2 text-warning"></i> Admin Login</a>
+                </div>
+            </div>
+            <div class="p-3 border-bottom text-start">
+                <p class="fw-bold mb-2 text-muted small text-uppercase ps-2">Follow Us On</p>
+                <div class="ps-2">
+                    <a href="https://youtube.com/@THEPATILNEWS" target="_blank" class="sub-menu-link text-danger mb-1"><i class="fa-brands fa-youtube me-2"></i> YouTube</a>
+                    <a href="https://facebook.com/thepatilnews" target="_blank" class="sub-menu-link text-primary mb-1"><i class="fa-brands fa-facebook me-2"></i> Facebook</a>
+                    <a href="https://instagram.com/thepatilnews" target="_blank" class="sub-menu-link text-info mb-1" style="color: #E1306C !important;"><i class="fa-brands fa-instagram me-2"></i> Instagram</a>
+                    <a href="https://wa.me/919604938312" target="_blank" class="sub-menu-link text-success"><i class="fa-brands fa-whatsapp me-2"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="p-3 bg-light text-start">
+                <p class="fw-bold mb-2 text-muted small text-uppercase ps-1">Contact Us</p>
+                <div class="ps-2 small text-dark">
+                    <p class="mb-2"><i class="fa-solid fa-envelope text-warning me-2"></i> thepatilnews@gmail.com</p>
+                    <p class="mb-2"><i class="fa-solid fa-phone text-warning me-2"></i> +91 96049 38312</p>
+                    <p class="mb-0 small"><i class="fa-solid fa-location-dot text-warning me-2"></i> Hasan Electricals Opp., Gandhi Chowk, Chandrapur</p>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="nav-scroll">
         <a href="#" class="text-danger border-bottom border-danger border-3">होम</a>
-        <a href="#">देश</a>
-        <a href="#">महाराष्ट्र</a>
-        <a href="#">विदर्भ</a>
-        <a href="#">राजनीती</a>
-        <a href="#">ब्रेकिंग न्यूज</a>
-        <a href="#">अपराध</a>
-        <a href="#">व्यापार</a>
-        <a href="#">आरोग्य</a>
-        <a href="#">रोजगार</a>
-        <a href="#">मनोरंजन + ज्योतिष</a>
-        <a href="#">इतर...</a>
+        <a href="#">देश</a><a href="#">महाराष्ट्र</a><a href="#">विदर्भ</a><a href="#">राजनीती</a><a href="#">ब्रेकिंग न्यूज</a><a href="#">अपराध</a>
+        <a href="#">व्यापार</a><a href="#">आरोग्य</a><a href="#">रोजगार</a><a href="#">मनोरंजन</a>
     </div>
 
     <div class="container pb-4">
-        <div class="ad-banner">
-            ADVERTISE YOUR BUSINESS WITH US <br>
-            <span class="small fw-normal">Click Here</span>
-        </div>
+        <div class="ad-banner shadow-sm" onclick="location.href='#'">ADVERTISE WITH US <br><span class="small fw-normal">Click Here</span></div>
 
-        <div class="news-container">
-            <div class="news-photo-wrapper">
-                <img src="the_patil_news_logo.jpg" alt="News Photo" class="news-img" id="newsImage">
+        <div class="news-container text-start">
+            <div class="news-photo-wrapper shadow-sm mb-3">
+                <img src="https://via.placeholder.com/600x400" alt="News Photo" class="news-img" id="newsImage">
             </div>
-            <div class="mt-3">
-                <h2 class="h4 fw-bold" id="newsTitle">Main Heading News Title - येथे बातमीचे मुख्य शीर्षक येईल...</h2>
-                <div class="d-flex align-items-center justify-content-between mt-3 p-2 bg-light rounded">
+            <div>
+                <h2 class="h4 fw-bold" id="newsTitle">चंद्रपूरात उद्या शनिवारी सर्वपक्षीय श्रद्धांजली सभा.</h2>
+                <div class="d-flex align-items-center justify-content-between mt-3 p-2 bg-light rounded shadow-sm">
                     <span class="fw-bold small text-muted text-uppercase">Share news:</span>
                     <div class="d-flex gap-2">
-                        <a href="https://api.whatsapp.com/send?text=बातमी वाचा..." class="btn btn-success btn-sm rounded-pill px-3">WhatsApp</a>
-                        <button onclick="shareNews()" class="btn btn-dark btn-sm rounded-pill px-3">Share</button>
+                        <button onclick="shareOnWhatsApp()" class="btn btn-success btn-sm rounded-pill px-3 fw-bold shadow-sm"><i class="fa-brands fa-whatsapp me-1"></i> WhatsApp</button>
+                        <button onclick="shareNews()" class="btn btn-dark btn-sm rounded-pill px-3 fw-bold shadow-sm"><i class="fa-solid fa-share-nodes me-1"></i> Share</button>
                     </div>
                 </div>
-                <p class="text-muted small mt-2">Posted on: May 3, 2026</p>
+                <p class="text-muted small mt-2">Posted on: May 5, 2026</p>
             </div>
         </div>
     </div>
 
     <footer class="bg-dark text-white pt-5 pb-3 m-0">
         <div class="container">
-            <div class="row border-bottom border-secondary pb-4 mb-4">
+            <div class="row border-bottom border-secondary pb-4 mb-4 text-start">
                 <div class="col-md-5 mb-4">
                     <div class="d-flex align-items-center mb-3">
                         <img src="the_patil_news_logo.jpg" alt="Logo" class="rounded bg-white p-1" style="width: 55px; height: 55px; object-fit: cover;">
@@ -204,73 +155,75 @@
                             <p class="text-white-50 small mb-0">News & Media Website</p>
                         </div>
                     </div>
-                    <p class="small text-secondary lh-base mb-3">
-                        नव्या युगाची नवी बातमीदारी! 'द पाटील न्यूज' हे तुमचे दररोजचे विश्वसनीय बातमीपत्र आहे. आम्ही स्थानिक ते जागतिक स्तरापर्यंतच्या घडामोडींचे निःपक्षपाती विश्लेषण करतो.
-                    </p>
+                    <p class="small text-secondary lh-base mb-2">नव्या युगाची नवी बातमीदारी! 'द पाटील न्यूज' हे तुमचे दररोजचे विश्वसनीय बातमीपत्र आहे. आम्ही स्थानिक ते जागतिक स्तरापर्यंतच्या घडामोडींचे निःपक्षपाती विश्लेषण करतो.</p>
+                    <div class="small"><i class="fa-solid fa-link text-warning me-1"></i> <a href="https://thepatilnews.in" class="text-info text-decoration-none">thepatilnews.in</a></div>
                 </div>
                 <div class="col-md-7">
                     <h6 class="fw-bold mb-3 small text-uppercase text-warning">Subscribe for Updates</h6>
                     <form action="#" class="input-group custom-subscribe shadow-sm">
-                        <input type="email" class="form-control border-0" placeholder="तुमचा ईमेल टाका...">
-                        <button class="btn btn-warning fw-bold text-uppercase" type="submit">सबस्क्राईब</button>
+                        <input type="email" class="form-control border-0 shadow-none" placeholder="तुमचा ईमेल टाका...">
+                        <button class="btn btn-warning fw-bold text-uppercase px-3" type="submit">सबस्क्राईब</button>
                     </form>
                 </div>
             </div>
 
-            <div class="row border-bottom border-secondary pb-4 mb-4">
+            <div class="row border-bottom border-secondary pb-4 mb-4 text-start">
                 <div class="col-6 col-md-6 mb-3">
-                    <h6 class="text-uppercase fw-bold mb-3 text-warning border-start border-warning border-3 ps-2">Links</h6>
+                    <h6 class="text-uppercase fw-bold mb-3 text-warning border-start border-warning border-3 ps-2">Imp Links</h6>
                     <ul class="list-unstyled small d-flex flex-column gap-2">
-                        <li><a href="#" class="text-secondary text-decoration-none hover-link">Privacy Policy</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none hover-link">Terms & Conditions</a></li>
-                        <li><a href="#" class="text-info text-decoration-none fw-bold hover-link">Apply For Reporter</a></li>
+                        <li><a href="#" class="text-secondary hover-link">Privacy Policy</a></li>
+                        <li><a href="#" class="text-secondary hover-link">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-info fw-bold hover-link">Apply For Reporter</a></li>
                     </ul>
                 </div>
-                <div class="col-6 col-md-6 mb-3">
+                <div class="col-6 col-md-6 mb-3 text-start">
                     <h6 class="text-uppercase fw-bold mb-3 text-warning border-start border-warning border-3 ps-2">Tools</h6>
                     <div class="d-flex flex-column gap-2">
-                        <a href="#" class="btn btn-primary btn-sm fw-bold py-2"><i class="fa-solid fa-id-card me-1"></i> ID Card</a>
-                        <a href="#" class="btn btn-danger btn-sm fw-bold py-2"><i class="fa-solid fa-users me-1"></i> Our Team</a>
+                        <a href="#" class="btn btn-primary btn-sm fw-bold text-uppercase py-2 shadow-sm"><i class="fa-solid fa-id-card me-1"></i> ID Card</a>
+                        <a href="#" class="btn btn-danger btn-sm fw-bold text-uppercase py-2 shadow-sm"><i class="fa-solid fa-users me-1"></i> Our Team</a>
                     </div>
                 </div>
             </div>
 
-            <div class="row pb-3">
-                  <div class="col-md-4 mb-4">
-                    <h6 class="text-uppercase fw-bold mb-3 text-warning border-start border-warning border-3 ps-2">Social</h6>
-                    <div class="d-flex gap-2">
-                        <a href="#" class="social-btn bg-primary"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="social-btn bg-danger"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="social-btn bg-success"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="#" class="social-btn bg-danger"><i class="fa-brands fa-youtube"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-8 mb-4">
-                    <h6 class="text-uppercase fw-bold mb-3 text-warning border-start border-warning border-3 ps-2">Contact</h6>
+            <div class="row pb-3 text-start">
+                <div class="col-md-8 mb-4 text-start">
+                    <h6 class="text-uppercase fw-bold mb-3 text-warning border-start border-warning border-3 ps-2">Contact Details</h6>
                     <div class="small text-secondary">
-                        <p class="mb-1">thepatilnews@gmail.com</p>
-                        <p class="mb-1">+91 8390794833, 9604938312</p>
-                        <p class="mb-0">Hasan Electricals Opposite, Gandhi Chowk, Chandrapur - 442402</p>
+                        <p class="mb-1"><i class="fa-solid fa-envelope text-warning me-2"></i>thepatilnews@gmail.com</p>
+                        <p class="mb-1"><i class="fa-solid fa-phone text-warning me-2"></i>+91 96049 38312</p>
+                        <p class="mb-0"><i class="fa-solid fa-location-dot text-warning me-2"></i>Hasan Electricals Opp., Gandhi Chowk, Chandrapur</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 text-start">
+                    <h6 class="text-uppercase fw-bold mb-3 text-warning border-start border-warning border-3 ps-2">Social Links</h6>
+                    <div class="d-flex gap-2">
+                        <a href="https://facebook.com/thepatilnews" target="_blank" class="social-btn bg-primary shadow"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://instagram.com/thepatilnews" target="_blank" class="social-btn shadow" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/919604938312" target="_blank" class="social-btn bg-success shadow"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://youtube.com/@THEPATILNEWS" target="_blank" class="social-btn bg-danger shadow"><i class="fa-brands fa-youtube"></i></a>
                     </div>
                 </div>
             </div>
 
-            <div class="border-top border-secondary pt-3 text-center">
-                <p class="small text-secondary mb-0" style="font-size: 11px;">
-                    &copy; 2026 <b>The Patil News</b>. All Rights Reserved. | Managed by <b>Kunal Kannake</b>
-                </p>
+            <div class="pt-3 text-center border-top border-secondary">
+                <p class="small text-secondary mb-0" style="font-size: 11px;">&copy; 2026 <b>The Patil News</b>. All Rights Reserved. | Managed by <b>Kunal Kannake</b></p>
             </div>
         </div>
     </footer>
 
     <script>
+        function shareOnWhatsApp() {
+            const title = document.getElementById('newsTitle').innerText;
+            const url = window.location.href;
+            const msg = encodeURIComponent(title + "\n\nताज्या बातम्यांसाठी वाचा 'द पाटील न्यूज':\n" + url);
+            window.open('https://api.whatsapp.com/send?text=' + msg, '_blank');
+        }
+
         function shareNews() {
+            const title = document.getElementById('newsTitle').innerText;
+            const url = window.location.href;
             if (navigator.share) {
-                navigator.share({
-                    title: document.getElementById('newsTitle').innerText,
-                    text: 'महत्त्वाची बातमी वाचा...',
-                    url: window.location.href,
-                }).catch((error) => console.log('Error sharing', error));
+                navigator.share({ title: title, text: title + "\n\n", url: url }).catch((err) => console.log(err));
             } else { alert("Link Copied!"); }
         }
     </script>
